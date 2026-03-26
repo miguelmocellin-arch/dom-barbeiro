@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Dom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET ===== */
+        *, *::before, *::after { margin: 0; padding: 0; border: 0; box-sizing: border-box; font: inherit; vertical-align: baseline; }
+        article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { display: block; }
+        ol, ul { list-style: none; }
+        table { border-collapse: collapse; border-spacing: 0; }
+
+        /* ===== VARIÁVEIS ===== */
+        :root {
+            --ouro: #C9A84C;
+            --ouro-escuro: #9A6F2B;
+            --preto: #0D0D0D;
+            --escuro: #1A1A1A;
+            --cinza: #2E2E2E;
+            --cinza-claro: #888;
+            --branco: #F5F0E8;
+            --fonte-titulo: 'Playfair Display', serif;
+            --fonte-corpo: 'Raleway', sans-serif;
+        }
+
+        /* ===== BODY ===== */
+        body {
+            font-family: var(--fonte-corpo);
+            background: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+        }
+
+        /* ===== PAGES ===== */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* ===== SKIP LINK ===== */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--ouro);
+            color: var(--preto);
+            padding: 8px 16px;
+            z-index: 9999;
+            font-weight: 600;
+        }
+        .skip-link:focus { left: 0; }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(13,13,13,0.97);
+            border-bottom: 1px solid var(--cinza);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .caixa {
+            width: 940px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-texto {
+            font-family: var(--fonte-titulo);
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--ouro);
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .logo-texto span {
+            color: var(--branco);
+            font-weight: 400;
+        }
+        nav ul { display: flex; gap: 30px; }
+        nav a {
+            font-family: var(--fonte-corpo);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.ativo { color: var(--ouro); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--escuro);
+            border-top: 1px solid var(--cinza);
+            text-align: center;
+            padding: 50px 20px;
+        }
+        footer .logo-footer {
+            font-family: var(--fonte-titulo);
+            font-size: 32px;
+            color: var(--ouro);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .copyright {
+            color: var(--cinza-claro);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* ===========================
+           HOME PAGE
+        =========================== */
+        .banner {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center 30%;
+            display: block;
+            filter: brightness(0.55);
+        }
+        .banner-wrapper { position: relative; }
+        .banner-overlay {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            width: 100%;
+        }
+        .banner-overlay h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 56px;
+            color: var(--branco);
+            line-height: 1.1;
+            letter-spacing: 2px;
+        }
+        .banner-overlay h2 em { color: var(--ouro); font-style: italic; }
+        .banner-overlay p {
+            margin-top: 12px;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--cinza-claro);
+        }
+
+        .principal {
+            width: 940px;
+            margin: 0 auto;
+            padding: 70px 0;
+        }
+        .titulo-principal {
+            font-family: var(--fonte-titulo);
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--branco);
+        }
+        .titulo-principal::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--ouro);
+            margin: 14px auto 0;
+        }
+        .sobre-grid {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .utensilios {
+            width: 260px;
+            min-width: 260px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: grayscale(20%);
+        }
+        .sobre-texto h2 {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #ccc;
+            margin-bottom: 18px;
+        }
+        .sobre-texto h2 strong { color: var(--ouro); font-weight: 700; }
+        .sobre-texto h2 em { font-style: italic; color: var(--branco); }
+        #missao { font-style: italic; border-left: 3px solid var(--ouro); padding-left: 18px; }
+
+        .mapa {
+            background: var(--escuro);
+            padding: 70px 0;
+        }
+        .mapa h3 {
+            text-align: center;
+            font-size: 15px;
+            letter-spacing: 1px;
+            color: var(--cinza-claro);
+            margin-bottom: 30px;
+        }
+        .mapa-conteudo {
+            width: 940px;
+            margin: 0 auto;
+        }
+        .mapa-conteudo iframe {
+            width: 100%;
+            height: 320px;
+            filter: grayscale(40%) contrast(1.1);
+            border-radius: 2px;
+        }
+
+        .beneficios {
+            padding: 70px 0;
+            background: var(--preto);
+        }
+        .conteudo-beneficios {
+            width: 940px;
+            margin: 0 auto;
+        }
+        .beneficios-grid {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .lista-beneficios {
+            flex: 1;
+            font-size: 16px;
+        }
+        .itens {
+            line-height: 2.2;
+            border-bottom: 1px solid var(--cinza);
+            padding-left: 8px;
+            color: #ccc;
+        }
+        .itens::before { content: "— "; color: var(--ouro); }
+        .itens:first-child { font-weight: 600; color: var(--branco); }
+        .imagem-beneficios {
+            width: 55%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 2px;
+            opacity: 1;
+            transition: opacity 0.6s;
+            box-shadow: 8px 8px 30px rgba(0,0,0,0.6);
+        }
+        .imagem-beneficios:hover { opacity: 0.6; }
+
+        .video { width: 700px; margin: 0 auto; }
+        .video iframe { width: 100%; height: 394px; border-radius: 2px; }
+
+        /* ===========================
+           PRODUTOS PAGE
+        =========================== */
+        .produtos-header {
+            background: var(--escuro);
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+        .produtos-header p {
+            color: var(--cinza-claro);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        .produtos {
+            width: 940px;
+            margin: 0 auto;
+            padding: 60px 0;
+            display: flex;
+            gap: 24px;
+        }
+        .produtos li {
+            flex: 1;
+            text-align: center;
+            padding: 32px 20px 28px;
+            border: 1px solid var(--cinza);
+            border-radius: 2px;
+            transition: border-color 0.3s, transform 0.3s;
+            background: var(--escuro);
+        }
+        .produtos li:hover {
+            border-color: var(--ouro);
+            transform: translateY(-6px);
+        }
+        .produtos li img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: 16px;
+            filter: grayscale(20%);
+        }
+        .produtos h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 22px;
+            color: var(--branco);
+            margin-bottom: 10px;
+        }
+        .produto-descricao {
+            font-size: 13px;
+            color: var(--cinza-claro);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .produtos-preco {
+            font-family: var(--fonte-titulo);
+            font-size: 26px;
+            color: var(--ouro);
+            font-weight: 700;
+        }
+
+        /* ===========================
+           CONTATO PAGE
+        =========================== */
+        .contato-header {
+            background: var(--escuro);
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+        .contato-header p {
+            color: var(--cinza-claro);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        form {
+            margin: 50px auto;
+            width: 940px;
+        }
+        form fieldset { margin-bottom: 30px; }
+        form label, form legend {
+            display: block;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--cinza-claro);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .input-padrao {
+            display: block;
+            margin: 0 0 20px;
+            width: 55%;
+            padding: 12px 18px;
+            background: var(--cinza);
+            border: 1px solid #444;
+            color: var(--branco);
+            font-family: var(--fonte-corpo);
+            font-size: 14px;
+            border-radius: 2px;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .input-padrao:focus { border-color: var(--ouro); }
+        textarea.input-padrao { resize: vertical; }
+        .radio-group { display: flex; gap: 24px; margin-bottom: 10px; }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--branco);
+            cursor: pointer;
+        }
+        input[type="radio"] { accent-color: var(--ouro); width: 16px; height: 16px; cursor: pointer; }
+        select {
+            padding: 12px 18px;
+            background: var(--cinza);
+            border: 1px solid #444;
+            color: var(--branco);
+            font-family: var(--fonte-corpo);
+            font-size: 14px;
+            border-radius: 2px;
+            cursor: pointer;
+            outline: none;
+            margin-top: 4px;
+        }
+        option { background: var(--cinza); }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin: 20px 0 30px;
+            color: #ccc;
+            cursor: pointer;
+        }
+        input[type="checkbox"] { accent-color: var(--ouro); width: 16px; height: 16px; cursor: pointer; }
+        .enviar {
+            padding: 16px 48px;
+            background: var(--ouro);
+            color: var(--preto);
+            border: none;
+            border-radius: 2px;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .enviar:hover { background: var(--ouro-escuro); transform: scale(1.04); }
+
+        table {
+            width: 940px;
+            margin: 0 auto 60px;
+            border: 1px solid var(--cinza);
+        }
+        thead { background: var(--cinza); }
+        th {
+            padding: 14px 28px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ouro);
+            text-align: left;
+        }
+        td {
+            border-top: 1px solid var(--cinza);
+            padding: 14px 28px;
+            font-size: 15px;
+            color: #ccc;
+        }
+        tr:hover td { background: var(--cinza); color: var(--branco); }
+
+        /* ===== RESPONSIVO ===== */
+        @media screen and (max-width: 980px) {
+            .caixa, .principal, .conteudo-beneficios, .mapa-conteudo,
+            .video, .produtos, form, table { width: auto; margin-left: 20px; margin-right: 20px; }
+        }
+        @media screen and (max-width: 768px) {
+            .produtos { flex-direction: column; }
+            .sobre-grid { flex-direction: column; }
+            .utensilios { width: 100%; min-width: unset; height: 220px; }
+            .beneficios-grid { flex-direction: column; }
+            .imagem-beneficios { width: 100%; }
+            .video { width: 100%; }
+            .banner-overlay h2 { font-size: 34px; }
+            .input-padrao { width: 100%; }
+            table { width: 100%; }
+            .radio-group { flex-direction: column; gap: 12px; }
+            nav ul { gap: 16px; }
+            nav a { font-size: 11px; }
+        }
+        @media screen and (max-width: 480px) {
+            .caixa { flex-direction: column; gap: 14px; text-align: center; }
+            .logo-texto { font-size: 22px; }
+            .banner { height: 300px; }
+            .banner-overlay h2 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+        <div class="caixa">
+            <div class="logo-texto" onclick="mostrarPagina('home')">Dom<span>Barbeiro</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="mostrarPagina('home')" id="nav-home" class="ativo">Home</a></li>
+                    <li><a href="#" onclick="mostrarPagina('produtos')" id="nav-produtos">Serviços</a></li>
+                    <li><a href="#" onclick="mostrarPagina('contato')" id="nav-contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===========================  HOME  =========================== -->
+    <div class="page active" id="page-home">
+        <main id="conteudo-principal">
+
+            <div class="banner-wrapper">
+                <img class="banner"
+                    src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&auto=format&fit=crop&q=80"
+                    alt="Interior da Barbearia Dom">
+                <div class="banner-overlay">
+                    <h2>Tradição &amp; <em>Estilo</em></h2>
+                    <p>São Paulo &bull; Desde 2018</p>
+                </div>
+            </div>
+
+            <section class="principal">
+                <h1 class="titulo-principal">Sobre a Barbearia Dom</h1>
+                <div class="sobre-grid">
+                    <img class="utensilios"
+                        src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80"
+                        alt="Barbeiro trabalhando">
+                    <div class="sobre-texto">
+                        <h2>No coração do Itaim Bibi, a <strong>Barbearia Dom</strong> nasceu da paixão pelo artesanato clássico combinado com o estilo contemporâneo paulistano. Fundada em 2018, já é referência para homens que valorizam o detalhe.</h2>
+                        <h2 id="missao"><em>Nossa missão: <strong>"Elevar o ritual masculino de cuidado ao status de experiência."</strong></em></h2>
+                        <h2>Contamos com profissionais formados nas melhores escolas de barbearia do país, ambiente sofisticado e atendimento personalizado. Cada corte é tratado como obra única.</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mapa">
+                <h2 class="titulo-principal">Onde nos encontrar</h2>
+                <h3>Rua Joaquim Floriano, 466 — Itaim Bibi, São Paulo</h3>
+                <div class="mapa-conteudo">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.3!2d-46.6816!3d-23.5864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce574b1d8d8b11%3A0x7b6339f3c4c91e4f!2sItaim%20Bibi%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+                        height="320"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        title="Localização Barbearia Dom">
+                    </iframe>
+                </div>
+            </section>
+
+            <section class="beneficios">
+                <h2 class="titulo-principal">Por que escolher a Dom</h2>
+                <div class="conteudo-beneficios">
+                    <div class="beneficios-grid">
+                        <ul class="lista-beneficios">
+                            <li class="itens">Atendimento exclusivo por hora marcada</li>
+                            <li class="itens">Ambiente climatizado e reservado</li>
+                            <li class="itens">Localização privilegiada no Itaim</li>
+                            <li class="itens">Barbeiros certificados internacionalmente</li>
+                            <li class="itens">Pontualidade garantida</li>
+                            <li class="itens">Produtos premium importados</li>
+                        </ul>
+                        <img class="imagem-beneficios"
+                            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&auto=format&fit=crop&q=80"
+                            alt="Ambiente da Barbearia Dom">
+                    </div>
+                    <div class="video">
+                        <iframe
+                            src="https://www.youtube.com/embed/Hn-enjcgV1I"
+                            title="Barbearia Dom — Vídeo institucional"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===========================  PRODUTOS  =========================== -->
+    <div class="page" id="page-produtos">
+        <main>
+            <div class="produtos-header">
+                <h1 class="titulo-principal" style="margin-bottom:10px">Nossos Serviços</h1>
+                <p>Escolha o tratamento ideal para você</p>
+            </div>
+            <ul class="produtos">
+                <li>
+                    <img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?w=600&auto=format&fit=crop&q=80" alt="Corte de cabelo">
+                    <h1>Cabelo</h1>
+                    <h2 class="produto-descricao">Corte personalizado na tesoura ou máquina, modelado ao seu estilo único</h2>
+                    <h3 class="produtos-preco">R$ 65,00</h3>
+                </li>
+                <li>
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&auto=format&fit=crop&q=80" alt="Barba">
+                    <h1>Barba</h1>
+                    <h2 class="produto-descricao">Modelagem e acabamento profissional com navalha e produtos premium</h2>
+                    <h3 class="produtos-preco">R$ 50,00</h3>
+                </li>
+                <li>
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80" alt="Pacote completo">
+                    <h1>Cabelo + Barba</h1>
+                    <h2 class="produto-descricao">Experiência completa com corte, barba e finalização com produtos selecionados</h2>
+                    <h3 class="produtos-preco">R$ 100,00</h3>
+                </li>
+            </ul>
+        </main>
+    </div>
+
+    <!-- ===========================  CONTATO  =========================== -->
+    <div class="page" id="page-contato">
+        <main>
+            <div class="contato-header">
+                <h1 class="titulo-principal" style="margin-bottom:10px">Entre em Contato</h1>
+                <p>Agende sua visita ou tire suas dúvidas</p>
+            </div>
+
+            <form>
+                <fieldset>
+                    <label for="nome-sobrenome">Nome e Sobrenome</label>
+                    <input type="text" id="nome-sobrenome" class="input-padrao" required>
+
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" class="input-padrao" placeholder="(11) 99999-9999" required>
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" class="input-padrao" placeholder="seuemail@dominio.com" required>
+
+                    <label for="mensagem">Mensagem</label>
+                    <textarea cols="75" rows="8" id="mensagem" class="input-padrao" required></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Como prefere nosso contato?</legend>
+                    <div class="radio-group">
+                        <label for="radio-email"><input type="radio" name="contato" value="email" id="radio-email"> E-mail</label>
+                        <label for="radio-telefone"><input type="radio" name="contato" value="telefone" id="radio-telefone"> Telefone</label>
+                        <label for="radio-whatsapp"><input type="radio" name="contato" value="whatsapp" id="radio-whatsapp" checked> WhatsApp</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Qual horário prefere ser atendido?</legend>
+                    <select>
+                        <option>Manhã (8h – 12h)</option>
+                        <option>Tarde (12h – 17h)</option>
+                        <option>Noite (17h – 20h)</option>
+                    </select>
+                </fieldset>
+
+                <label class="checkbox-label" for="checkbox">
+                    <input type="checkbox" class="checkbox" checked id="checkbox">
+                    Gostaria de receber nossas novidades por e-mail?
+                </label>
+
+                <input type="submit" value="Enviar Mensagem" class="enviar">
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dia</th>
+                        <th>Horário</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Terça-feira</td><td>10h às 20h</td></tr>
+                    <tr><td>Quarta-feira</td><td>10h às 20h</td></tr>
+                    <tr><td>Quinta-feira</td><td>10h às 20h</td></tr>
+                    <tr><td>Sexta-feira</td><td>10h às 20h</td></tr>
+                    <tr><td>Sábado</td><td>09h às 17h</td></tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="logo-footer">Dom<span style="color:var(--branco);font-weight:400">Barbeiro</span></div>
+        <p class="copyright">&copy; Copyright Barbearia Dom &mdash; 2024 &bull; Itaim Bibi, São Paulo</p>
+    </footer>
+
+    <script>
+        function mostrarPagina(pagina) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('ativo'));
+            document.getElementById('page-' + pagina).classList.add('active');
+            document.getElementById('nav-' + pagina).classList.add('ativo');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return false;
+        }
+        document.querySelectorAll('nav a').forEach(a => {
+            a.addEventListener('click', e => e.preventDefault());
+        });
+    </script>
+
+</body>
+</html>
